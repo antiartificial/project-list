@@ -1,0 +1,331 @@
+{
+  "generated": "2026-02-11",
+  "projectRoot": "~/Desktop/Claude",
+  "totalProjects": 55,
+  "projects": [
+    {
+      "name": "aolmdi",
+      "languages": ["Swift"],
+      "description": "A macOS MDI (Multiple Document Interface) application using SwiftUI with draggable child windows, toolbar views, and task bar functionality.",
+      "lastModified": "2025-01-22"
+    },
+    {
+      "name": "AudioExtractor",
+      "languages": ["Swift", "Go"],
+      "description": "iOS/macOS app with Xcode project structure and Go support for audio extraction from media files.",
+      "lastModified": "2025-11-26"
+    },
+    {
+      "name": "audioextractor1",
+      "languages": ["Swift"],
+      "description": "A Swift utility module for audio extraction with core AudioExtractor functionality.",
+      "lastModified": "2025-11-23"
+    },
+    {
+      "name": "auspex",
+      "languages": ["Swift"],
+      "description": "An iOS app using SwiftUI and Core Image for audio processing and image analysis with AI service integration.",
+      "lastModified": "2025-05-19"
+    },
+    {
+      "name": "Baggins",
+      "languages": ["Swift"],
+      "description": "An iOS app built with SwiftUI and SwiftData using MVVM architecture with media processing capabilities and share extension support.",
+      "lastModified": "2025-03-03"
+    },
+    {
+      "name": "Bagginsx",
+      "languages": [],
+      "description": "Empty or placeholder project directory.",
+      "lastModified": "2025-03-03"
+    },
+    {
+      "name": "BagginsXX",
+      "languages": ["Swift", "Objective-C"],
+      "description": "An iOS app with Safari web extension, share extension, and media processing service for content sharing and uploads.",
+      "lastModified": "2025-05-25"
+    },
+    {
+      "name": "bartondotsystems",
+      "languages": ["Swift"],
+      "description": "A Swift-based project with Xcode infrastructure for an iOS/macOS app.",
+      "lastModified": "2025-04-03"
+    },
+    {
+      "name": "BgginsXX",
+      "languages": ["Swift"],
+      "description": "An iOS Safari extension project with minimal configuration files.",
+      "lastModified": "2025-05-26"
+    },
+    {
+      "name": "Branch",
+      "languages": ["Swift"],
+      "description": "Conversation Canvas — a non-linear AI conversation interface for macOS with infinite canvas, branching dialogues, node-based visualization, and command palette.",
+      "lastModified": "2026-01-30"
+    },
+    {
+      "name": "CanStyle",
+      "languages": ["JavaScript", "Vue.js", "CSS"],
+      "description": "A Vue 3 web application with Vite, Tailwind CSS, and Three.js for styling canvas elements in 3D.",
+      "lastModified": "2024-12-05"
+    },
+    {
+      "name": "chatcanvas",
+      "languages": ["Swift"],
+      "description": "An iOS/macOS SwiftUI app with Safari extension providing chat graph layout and branch connector canvas for visualizing conversations.",
+      "lastModified": "2025-05-25"
+    },
+    {
+      "name": "contractor-pay-calc",
+      "languages": ["JavaScript", "React"],
+      "description": "A React-based calculator for estimating contractor take-home pay with deductions, taxes, and benefits calculations.",
+      "lastModified": "2025-11-18"
+    },
+    {
+      "name": "database_access",
+      "languages": ["JavaScript", "Node.js"],
+      "description": "A Node.js API handler for executing database queries via HTTP endpoints with manifest configuration.",
+      "lastModified": "2025-02-27"
+    },
+    {
+      "name": "faithless",
+      "languages": ["JavaScript", "TypeScript"],
+      "description": "A competitive god game built with Vite featuring soul racing and celestial supremacy mechanics using canvas-based graphics.",
+      "lastModified": "2026-01-05"
+    },
+    {
+      "name": "FishyFree",
+      "languages": ["Swift"],
+      "description": "A SwiftUI iOS app with network client integration and grid-based view model for fetching and displaying data.",
+      "lastModified": "2025-02-22"
+    },
+    {
+      "name": "Gotpep",
+      "languages": ["Swift"],
+      "description": "An iOS health tracking app using SwiftUI, HealthKit integration, notifications, and weight entry management.",
+      "lastModified": "2025-09-07"
+    },
+    {
+      "name": "graphiti",
+      "languages": ["Python", "JavaScript", "Node.js"],
+      "description": "Claude Desktop integration with Graphiti's temporal knowledge graph using Neo4j, REST API server, and MCP bridge.",
+      "lastModified": "2025-02-26"
+    },
+    {
+      "name": "graphiti_access",
+      "languages": ["JavaScript", "Node.js"],
+      "description": "Database access interface for the Graphiti knowledge graph with API integration.",
+      "lastModified": "2025-02-27"
+    },
+    {
+      "name": "haiku-blog",
+      "languages": ["TypeScript", "React", "MDX"],
+      "description": "A Next.js blog platform with gray-matter for markdown processing, MDX support, Tailwind CSS, and React Draggable components.",
+      "lastModified": "2026-01-29"
+    },
+    {
+      "name": "hexball",
+      "languages": ["TypeScript", "React"],
+      "description": "A React/Vite divination app with question input, answer display, archive panel, bias dial, WebGL and CSS rune overlays.",
+      "lastModified": "2025-11-16"
+    },
+    {
+      "name": "jellybutton",
+      "languages": ["Swift"],
+      "description": "A SwiftUI iOS app with minimal component structure.",
+      "lastModified": "2025-01-22"
+    },
+    {
+      "name": "json-compare",
+      "languages": ["Swift"],
+      "description": "A macOS SwiftUI application for comparing and visualizing JSON diffs with diff calculator and formatted JSON views.",
+      "lastModified": "2024-12-04"
+    },
+    {
+      "name": "LetItSnow",
+      "languages": ["Python", "JavaScript"],
+      "description": "Python-based project with visual spark generation capabilities and JavaScript/Node support.",
+      "lastModified": "2025-11-28"
+    },
+    {
+      "name": "LetItSnowX",
+      "languages": ["Swift"],
+      "description": "A Swift/SwiftUI project building on LetItSnow with iOS/macOS capabilities.",
+      "lastModified": "2025-11-28"
+    },
+    {
+      "name": "MacSwiftWhisper",
+      "languages": ["Swift"],
+      "description": "A macOS application for speech recognition and whisper processing using Swift.",
+      "lastModified": "2025-09-24"
+    },
+    {
+      "name": "mail-agent",
+      "languages": ["TypeScript", "React"],
+      "description": "A Vite-based React application for mail handling and AI agent integration with interactive UI components.",
+      "lastModified": "2026-01-15"
+    },
+    {
+      "name": "mail-indexer",
+      "languages": ["TypeScript", "JavaScript", "Node.js"],
+      "description": "A Node.js application for indexing and managing mail with advanced search and processing capabilities.",
+      "lastModified": "2026-01-15"
+    },
+    {
+      "name": "Memora",
+      "languages": ["Swift"],
+      "description": "A SwiftUI iOS app for note-taking with content blocks, tags, and structured note management using SwiftData.",
+      "lastModified": "2025-05-27"
+    },
+    {
+      "name": "MemoraX",
+      "languages": ["Swift"],
+      "description": "An enhanced version of Memora with extended note-taking features and improved content organization.",
+      "lastModified": "2025-05-27"
+    },
+    {
+      "name": "midigen",
+      "languages": ["Python", "JavaScript", "Node.js"],
+      "description": "A MIDI generation tool combining Python processing with JavaScript/Node.js frontend integration.",
+      "lastModified": "2025-03-16"
+    },
+    {
+      "name": "MobileOmniphore",
+      "languages": ["Swift"],
+      "description": "A mobile variant of the Omniphore media processing system built with Swift for iOS.",
+      "lastModified": "2025-11-28"
+    },
+    {
+      "name": "node-banana",
+      "languages": ["TypeScript", "React"],
+      "description": "A Next.js application for node-based workflow automation with annotation, image input, LLM generation, and output nodes using React Flow.",
+      "lastModified": "2025-12-14"
+    },
+    {
+      "name": "omnicanvas",
+      "languages": ["TypeScript", "React"],
+      "description": "A monorepo with web and UI packages for a canvas-based workflow system with mixer, content, and critic node types.",
+      "lastModified": "2025-12-06"
+    },
+    {
+      "name": "omniphore",
+      "languages": ["Python"],
+      "description": "A comprehensive Python media processing system for audio/video input, diarization, transcription, vision analysis, and media trimming.",
+      "lastModified": "2025-12-02"
+    },
+    {
+      "name": "order-flow",
+      "languages": ["TypeScript", "React"],
+      "description": "A Vite-based React visualization of service flows with animated diagrams and UI cards for order/service management.",
+      "lastModified": "2024-12-19"
+    },
+    {
+      "name": "peptide-pal-app",
+      "languages": ["Swift"],
+      "description": "An iOS application for peptide analysis and management.",
+      "lastModified": "2025-11-18"
+    },
+    {
+      "name": "refactor",
+      "languages": ["TypeScript", "React"],
+      "description": "A Vite-based React application with authentication context, login forms, and component-based UI refactoring.",
+      "lastModified": "2026-01-28"
+    },
+    {
+      "name": "signal-sideband",
+      "languages": ["TypeScript", "JavaScript"],
+      "description": "A signal processing application with sideband analysis and manipulation capabilities.",
+      "lastModified": "2026-01-29"
+    },
+    {
+      "name": "simpsonian",
+      "languages": ["TypeScript", "JavaScript", "Node.js"],
+      "description": "A multi-component system with various utilities and data processors.",
+      "lastModified": "2025-02-25"
+    },
+    {
+      "name": "smoke-chirp",
+      "languages": ["TypeScript", "React", "Node.js"],
+      "description": "A monorepo with frontend React/Vite app and backend Node.js services for messaging or audio processing.",
+      "lastModified": "2025-11-10"
+    },
+    {
+      "name": "snicker-app",
+      "languages": ["TypeScript", "React"],
+      "description": "A Vite-based React social app with post submissions, comments, user profiles, authentication, and feature flags.",
+      "lastModified": "2025-10-01"
+    },
+    {
+      "name": "sokol",
+      "languages": ["Python"],
+      "description": "A Python project with bindgen utilities and code generation tools targeting multiple languages (C3, D, Rust, Nim, Odin, Zig, JAI).",
+      "lastModified": "2025-03-24"
+    },
+    {
+      "name": "stardestroyer-deckgen-v1",
+      "languages": ["TypeScript", "React"],
+      "description": "A Vite-based React 3D deck generation system for Star Destroyer with scene rendering and deck visualization.",
+      "lastModified": "2025-11-20"
+    },
+    {
+      "name": "state-machine-visualizer",
+      "languages": ["TypeScript", "React"],
+      "description": "A React/Vite visualization tool for state machines with interactive diagrams using React Flow.",
+      "lastModified": "2025-07-03"
+    },
+    {
+      "name": "statemachineviz",
+      "languages": ["TypeScript"],
+      "description": "Another state machine visualization implementation with TypeScript.",
+      "lastModified": "2025-03-24"
+    },
+    {
+      "name": "swift-table",
+      "languages": ["Swift"],
+      "description": "A SwiftUI iOS app demonstrating table functionality with data models, view models, and table views.",
+      "lastModified": "2024-12-04"
+    },
+    {
+      "name": "swift-table-ex",
+      "languages": ["Swift"],
+      "description": "An extended version of swift-table with enhanced table manipulation features.",
+      "lastModified": "2024-12-04"
+    },
+    {
+      "name": "SwiftWhisper",
+      "languages": ["Swift"],
+      "description": "A macOS Swift application for speech recognition using OpenAI's Whisper model integration.",
+      "lastModified": "2025-09-24"
+    },
+    {
+      "name": "TransitionKing",
+      "languages": ["Swift"],
+      "description": "A Swift/SwiftUI project for animation and transition effects on iOS/macOS.",
+      "lastModified": "2026-01-15"
+    },
+    {
+      "name": "vernacular-enrichment",
+      "languages": ["TypeScript", "React"],
+      "description": "A Vite-based React application for vocabulary enrichment with filter panels, search bars, and lexicon card displays.",
+      "lastModified": "2025-11-06"
+    },
+    {
+      "name": "vialselect",
+      "languages": ["Swift"],
+      "description": "A SwiftUI iOS app for vial selection and scene management with test suite.",
+      "lastModified": "2025-05-12"
+    },
+    {
+      "name": "WhisperKit",
+      "languages": ["Swift"],
+      "description": "A Swift framework/app for Whisper speech recognition integration on iOS/macOS.",
+      "lastModified": "2025-11-30"
+    },
+    {
+      "name": "WhisperKitExperiment",
+      "languages": ["Swift"],
+      "description": "An experimental implementation exploring WhisperKit capabilities.",
+      "lastModified": "2025-11-30"
+    }
+  ]
+}

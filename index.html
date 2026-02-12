@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Registry</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface-hover: #1c2129;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-dim: #1f3a5f;
+    --green: #3fb950;
+    --orange: #d29922;
+    --purple: #bc8cff;
+    --red: #f85149;
+    --pink: #f778ba;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  .header {
+    border-bottom: 1px solid var(--border);
+    padding: 24px 32px;
+    background: var(--surface);
+  }
+
+  .header h1 {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .header p {
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  .stats-bar {
+    display: flex;
+    gap: 24px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .stat-value {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .controls {
+    padding: 16px 32px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .search-box {
+    flex: 1;
+    min-width: 220px;
+    max-width: 400px;
+    padding: 8px 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-box:focus {
+    border-color: var(--accent);
+  }
+
+  .search-box::placeholder { color: var(--text-muted); }
+
+  .filter-group {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .filter-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-right: 4px;
+  }
+
+  .filter-btn {
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--text-muted);
+    color: var(--text);
+  }
+
+  .filter-btn.active {
+    background: var(--accent-dim);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .filter-btn .count {
+    display: inline-block;
+    margin-left: 4px;
+    opacity: 0.7;
+  }
+
+  .sort-select {
+    padding: 6px 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 13px;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .main {
+    padding: 24px 32px;
+    max-width: 1400px;
+  }
+
+  .results-info {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 12px;
+  }
+
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    transition: border-color 0.2s, transform 0.1s;
+    cursor: default;
+  }
+
+  .project-card:hover {
+    border-color: var(--text-muted);
+    transform: translateY(-1px);
+  }
+
+  .project-card.hidden { display: none; }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+  }
+
+  .project-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .project-date {
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    margin-left: 12px;
+    flex-shrink: 0;
+  }
+
+  .project-description {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .lang-tag {
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 500;
+    border: 1px solid;
+  }
+
+  .lang-tag[data-lang="Swift"]       { color: #f05138; border-color: #f0513844; background: #f0513815; }
+  .lang-tag[data-lang="Python"]      { color: #3572A5; border-color: #3572A544; background: #3572A515; }
+  .lang-tag[data-lang="TypeScript"]  { color: #3178c6; border-color: #3178c644; background: #3178c615; }
+  .lang-tag[data-lang="JavaScript"]  { color: #f1e05a; border-color: #f1e05a44; background: #f1e05a15; }
+  .lang-tag[data-lang="React"]       { color: #61dafb; border-color: #61dafb44; background: #61dafb15; }
+  .lang-tag[data-lang="Vue.js"]      { color: #42b883; border-color: #42b88344; background: #42b88315; }
+  .lang-tag[data-lang="CSS"]         { color: #563d7c; border-color: #563d7c44; background: #563d7c15; }
+  .lang-tag[data-lang="Go"]          { color: #00ADD8; border-color: #00ADD844; background: #00ADD815; }
+  .lang-tag[data-lang="Node.js"]     { color: #68a063; border-color: #68a06344; background: #68a06315; }
+  .lang-tag[data-lang="MDX"]         { color: #fcb32c; border-color: #fcb32c44; background: #fcb32c15; }
+  .lang-tag[data-lang="Objective-C"] { color: #438eff; border-color: #438eff44; background: #438eff15; }
+
+  .empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--text-muted);
+  }
+
+  .empty-state h3 { margin-bottom: 8px; color: var(--text); }
+
+  @media (max-width: 600px) {
+    .header, .controls, .main { padding-left: 16px; padding-right: 16px; }
+    .project-grid { grid-template-columns: 1fr; }
+    .search-box { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Project Registry</h1>
+  <p>All projects under ~/Desktop/Claude</p>
+  <div class="stats-bar">
+    <div class="stat">
+      <span class="stat-value" id="totalCount">55</span>
+      <span class="stat-label">projects</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" id="langCount">0</span>
+      <span class="stat-label">languages</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" id="shownCount">55</span>
+      <span class="stat-label">shown</span>
+    </div>
+  </div>
+</div>
+
+<div class="controls">
+  <input type="text" class="search-box" id="searchBox" placeholder="Search projects..." autocomplete="off">
+  <div class="filter-group" id="langFilters">
+    <span class="filter-label">Languages</span>
+  </div>
+  <select class="sort-select" id="sortSelect">
+    <option value="date-desc">Newest first</option>
+    <option value="date-asc">Oldest first</option>
+    <option value="name-asc">A &rarr; Z</option>
+    <option value="name-desc">Z &rarr; A</option>
+  </select>
+</div>
+
+<div class="main">
+  <div class="results-info" id="resultsInfo"></div>
+  <div class="project-grid" id="projectGrid"></div>
+  <div class="empty-state" id="emptyState" style="display:none;">
+    <h3>No matching projects</h3>
+    <p>Try adjusting your search or filters.</p>
+  </div>
+</div>
+
+<script>
+const PROJECTS = [
+  {
+    name: "aolmdi",
+    languages: ["Swift"],
+    description: "A macOS MDI (Multiple Document Interface) application using SwiftUI with draggable child windows, toolbar views, and task bar functionality.",
+    date: "2025-01-22"
+  },
+  {
+    name: "AudioExtractor",
+    languages: ["Swift", "Go"],
+    description: "iOS/macOS app with Xcode project structure and Go support for audio extraction from media files.",
+    date: "2025-11-26"
+  },
+  {
+    name: "audioextractor1",
+    languages: ["Swift"],
+    description: "A Swift utility module for audio extraction with core AudioExtractor functionality.",
+    date: "2025-11-23"
+  },
+  {
+    name: "auspex",
+    languages: ["Swift"],
+    description: "An iOS app using SwiftUI and Core Image for audio processing and image analysis with AI service integration.",
+    date: "2025-05-19"
+  },
+  {
+    name: "Baggins",
+    languages: ["Swift"],
+    description: "An iOS app built with SwiftUI and SwiftData using MVVM architecture with media processing capabilities and share extension support.",
+    date: "2025-03-03"
+  },
+  {
+    name: "Bagginsx",
+    languages: [],
+    description: "Empty or placeholder project directory.",
+    date: "2025-03-03"
+  },
+  {
+    name: "BagginsXX",
+    languages: ["Swift", "Objective-C"],
+    description: "An iOS app with Safari web extension, share extension, and media processing service for content sharing and uploads.",
+    date: "2025-05-25"
+  },
+  {
+    name: "bartondotsystems",
+    languages: ["Swift"],
+    description: "A Swift-based project with Xcode infrastructure for an iOS/macOS app.",
+    date: "2025-04-03"
+  },
+  {
+    name: "BgginsXX",
+    languages: ["Swift"],
+    description: "An iOS Safari extension project with minimal configuration files.",
+    date: "2025-05-26"
+  },
+  {
+    name: "Branch",
+    languages: ["Swift"],
+    description: "Conversation Canvas \u2014 a non-linear AI conversation interface for macOS with infinite canvas, branching dialogues, node-based visualization, and command palette.",
+    date: "2026-01-30"
+  },
+  {
+    name: "CanStyle",
+    languages: ["JavaScript", "Vue.js", "CSS"],
+    description: "A Vue 3 web application with Vite, Tailwind CSS, and Three.js for styling canvas elements in 3D.",
+    date: "2024-12-05"
+  },
+  {
+    name: "chatcanvas",
+    languages: ["Swift"],
+    description: "An iOS/macOS SwiftUI app with Safari extension providing chat graph layout and branch connector canvas for visualizing conversations.",
+    date: "2025-05-25"
+  },
+  {
+    name: "contractor-pay-calc",
+    languages: ["JavaScript", "React"],
+    description: "A React-based calculator for estimating contractor take-home pay with deductions, taxes, and benefits calculations.",
+    date: "2025-11-18"
+  },
+  {
+    name: "database_access",
+    languages: ["JavaScript", "Node.js"],
+    description: "A Node.js API handler for executing database queries via HTTP endpoints with manifest configuration.",
+    date: "2025-02-27"
+  },
+  {
+    name: "faithless",
+    languages: ["JavaScript", "TypeScript"],
+    description: "A competitive god game built with Vite featuring soul racing and celestial supremacy mechanics using canvas-based graphics.",
+    date: "2026-01-05"
+  },
+  {
+    name: "FishyFree",
+    languages: ["Swift"],
+    description: "A SwiftUI iOS app with network client integration and grid-based view model for fetching and displaying data.",
+    date: "2025-02-22"
+  },
+  {
+    name: "Gotpep",
+    languages: ["Swift"],
+    description: "An iOS health tracking app using SwiftUI, HealthKit integration, notifications, and weight entry management.",
+    date: "2025-09-07"
+  },
+  {
+    name: "graphiti",
+    languages: ["Python", "JavaScript", "Node.js"],
+    description: "Claude Desktop integration with Graphiti\u2019s temporal knowledge graph using Neo4j, REST API server, and MCP bridge.",
+    date: "2025-02-26"
+  },
+  {
+    name: "graphiti_access",
+    languages: ["JavaScript", "Node.js"],
+    description: "Database access interface for the Graphiti knowledge graph with API integration.",
+    date: "2025-02-27"
+  },
+  {
+    name: "haiku-blog",
+    languages: ["TypeScript", "React", "MDX"],
+    description: "A Next.js blog platform with gray-matter for markdown processing, MDX support, Tailwind CSS, and React Draggable components.",
+    date: "2026-01-29"
+  },
+  {
+    name: "hexball",
+    languages: ["TypeScript", "React"],
+    description: "A React/Vite divination app with question input, answer display, archive panel, bias dial, WebGL and CSS rune overlays.",
+    date: "2025-11-16"
+  },
+  {
+    name: "jellybutton",
+    languages: ["Swift"],
+    description: "A SwiftUI iOS app with minimal component structure.",
+    date: "2025-01-22"
+  },
+  {
+    name: "json-compare",
+    languages: ["Swift"],
+    description: "A macOS SwiftUI application for comparing and visualizing JSON diffs with diff calculator and formatted JSON views.",
+    date: "2024-12-04"
+  },
+  {
+    name: "LetItSnow",
+    languages: ["Python", "JavaScript"],
+    description: "Python-based project with visual spark generation capabilities and JavaScript/Node support.",
+    date: "2025-11-28"
+  },
+  {
+    name: "LetItSnowX",
+    languages: ["Swift"],
+    description: "A Swift/SwiftUI project building on LetItSnow with iOS/macOS capabilities.",
+    date: "2025-11-28"
+  },
+  {
+    name: "MacSwiftWhisper",
+    languages: ["Swift"],
+    description: "A macOS application for speech recognition and whisper processing using Swift.",
+    date: "2025-09-24"
+  },
+  {
+    name: "mail-agent",
+    languages: ["TypeScript", "React"],
+    description: "A Vite-based React application for mail handling and AI agent integration with interactive UI components.",
+    date: "2026-01-15"
+  },
+  {
+    name: "mail-indexer",
+    languages: ["TypeScript", "JavaScript", "Node.js"],
+    description: "A Node.js application for indexing and managing mail with advanced search and processing capabilities.",
+    date: "2026-01-15"
+  },
+  {
+    name: "Memora",
+    languages: ["Swift"],
+    description: "A SwiftUI iOS app for note-taking with content blocks, tags, and structured note management using SwiftData.",
+    date: "2025-05-27"
+  },
+  {
+    name: "MemoraX",
+    languages: ["Swift"],
+    description: "An enhanced version of Memora with extended note-taking features and improved content organization.",
+    date: "2025-05-27"
+  },
+  {
+    name: "midigen",
+    languages: ["Python", "JavaScript", "Node.js"],
+    description: "A MIDI generation tool combining Python processing with JavaScript/Node.js frontend integration.",
+    date: "2025-03-16"
+  },
+  {
+    name: "MobileOmniphore",
+    languages: ["Swift"],
+    description: "A mobile variant of the Omniphore media processing system built with Swift for iOS.",
+    date: "2025-11-28"
+  },
+  {
+    name: "node-banana",
+    languages: ["TypeScript", "React"],
+    description: "A Next.js application for node-based workflow automation with annotation, image input, LLM generation, and output nodes using React Flow.",
+    date: "2025-12-14"
+  },
+  {
+    name: "omnicanvas",
+    languages: ["TypeScript", "React"],
+    description: "A monorepo with web and UI packages for a canvas-based workflow system with mixer, content, and critic node types.",
+    date: "2025-12-06"
+  },
+  {
+    name: "omniphore",
+    languages: ["Python"],
+    description: "A comprehensive Python media processing system for audio/video input, diarization, transcription, vision analysis, and media trimming.",
+    date: "2025-12-02"
+  },
+  {
+    name: "order-flow",
+    languages: ["TypeScript", "React"],
+    description: "A Vite-based React visualization of service flows with animated diagrams and UI cards for order/service management.",
+    date: "2024-12-19"
+  },
+  {
+    name: "peptide-pal-app",
+    languages: ["Swift"],
+    description: "An iOS application for peptide analysis and management.",
+    date: "2025-11-18"
+  },
+  {
+    name: "refactor",
+    languages: ["TypeScript", "React"],
+    description: "A Vite-based React application with authentication context, login forms, and component-based UI refactoring.",
+    date: "2026-01-28"
+  },
+  {
+    name: "signal-sideband",
+    languages: ["TypeScript", "JavaScript"],
+    description: "A signal processing application with sideband analysis and manipulation capabilities.",
+    date: "2026-01-29"
+  },
+  {
+    name: "simpsonian",
+    languages: ["TypeScript", "JavaScript", "Node.js"],
+    description: "A multi-component system with various utilities and data processors.",
+    date: "2025-02-25"
+  },
+  {
+    name: "smoke-chirp",
+    languages: ["TypeScript", "React", "Node.js"],
+    description: "A monorepo with frontend React/Vite app and backend Node.js services for messaging or audio processing.",
+    date: "2025-11-10"
+  },
+  {
+    name: "snicker-app",
+    languages: ["TypeScript", "React"],
+    description: "A Vite-based React social app with post submissions, comments, user profiles, authentication, and feature flags.",
+    date: "2025-10-01"
+  },
+  {
+    name: "sokol",
+    languages: ["Python"],
+    description: "A Python project with bindgen utilities and code generation tools targeting multiple languages (C3, D, Rust, Nim, Odin, Zig, JAI).",
+    date: "2025-03-24"
+  },
+  {
+    name: "stardestroyer-deckgen-v1",
+    languages: ["TypeScript", "React"],
+    description: "A Vite-based React 3D deck generation system for Star Destroyer with scene rendering and deck visualization.",
+    date: "2025-11-20"
+  },
+  {
+    name: "state-machine-visualizer",
+    languages: ["TypeScript", "React"],
+    description: "A React/Vite visualization tool for state machines with interactive diagrams using React Flow.",
+    date: "2025-07-03"
+  },
+  {
+    name: "statemachineviz",
+    languages: ["TypeScript"],
+    description: "Another state machine visualization implementation with TypeScript.",
+    date: "2025-03-24"
+  },
+  {
+    name: "swift-table",
+    languages: ["Swift"],
+    description: "A SwiftUI iOS app demonstrating table functionality with data models, view models, and table views.",
+    date: "2024-12-04"
+  },
+  {
+    name: "swift-table-ex",
+    languages: ["Swift"],
+    description: "An extended version of swift-table with enhanced table manipulation features.",
+    date: "2024-12-04"
+  },
+  {
+    name: "SwiftWhisper",
+    languages: ["Swift"],
+    description: "A macOS Swift application for speech recognition using OpenAI\u2019s Whisper model integration.",
+    date: "2025-09-24"
+  },
+  {
+    name: "TransitionKing",
+    languages: ["Swift"],
+    description: "A Swift/SwiftUI project for animation and transition effects on iOS/macOS.",
+    date: "2026-01-15"
+  },
+  {
+    name: "vernacular-enrichment",
+    languages: ["TypeScript", "React"],
+    description: "A Vite-based React application for vocabulary enrichment with filter panels, search bars, and lexicon card displays.",
+    date: "2025-11-06"
+  },
+  {
+    name: "vialselect",
+    languages: ["Swift"],
+    description: "A SwiftUI iOS app for vial selection and scene management with test suite.",
+    date: "2025-05-12"
+  },
+  {
+    name: "WhisperKit",
+    languages: ["Swift"],
+    description: "A Swift framework/app for Whisper speech recognition integration on iOS/macOS.",
+    date: "2025-11-30"
+  },
+  {
+    name: "WhisperKitExperiment",
+    languages: ["Swift"],
+    description: "An experimental implementation exploring WhisperKit capabilities.",
+    date: "2025-11-30"
+  }
+];
+
+// --- Derive language counts ---
+const langCounts = {};
+PROJECTS.forEach(p => {
+  p.languages.forEach(l => {
+    langCounts[l] = (langCounts[l] || 0) + 1;
+  });
+});
+
+const sortedLangs = Object.entries(langCounts).sort((a, b) => b[1] - a[1]);
+
+document.getElementById("langCount").textContent = sortedLangs.length;
+
+// --- Build filter buttons ---
+const filtersEl = document.getElementById("langFilters");
+const allBtn = document.createElement("button");
+allBtn.className = "filter-btn active";
+allBtn.dataset.lang = "all";
+allBtn.innerHTML = `All <span class="count">${PROJECTS.length}</span>`;
+filtersEl.appendChild(allBtn);
+
+sortedLangs.forEach(([lang, count]) => {
+  const btn = document.createElement("button");
+  btn.className = "filter-btn";
+  btn.dataset.lang = lang;
+  btn.innerHTML = `${lang} <span class="count">${count}</span>`;
+  filtersEl.appendChild(btn);
+});
+
+// --- State ---
+let activeLanguages = new Set();
+let searchQuery = "";
+let sortMode = "date-desc";
+
+// --- Render ---
+function renderCards() {
+  const grid = document.getElementById("projectGrid");
+  grid.innerHTML = "";
+
+  let filtered = PROJECTS.filter(p => {
+    if (activeLanguages.size > 0) {
+      if (!p.languages.some(l => activeLanguages.has(l))) return false;
+    }
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      const inName = p.name.toLowerCase().includes(q);
+      const inDesc = p.description.toLowerCase().includes(q);
+      const inLang = p.languages.some(l => l.toLowerCase().includes(q));
+      if (!inName && !inDesc && !inLang) return false;
+    }
+    return true;
+  });
+
+  // Sort
+  filtered.sort((a, b) => {
+    switch (sortMode) {
+      case "date-desc": return b.date.localeCompare(a.date);
+      case "date-asc":  return a.date.localeCompare(b.date);
+      case "name-asc":  return a.name.toLowerCase().localeCompare(b.name.toLowerCase());
+      case "name-desc": return b.name.toLowerCase().localeCompare(a.name.toLowerCase());
+    }
+  });
+
+  document.getElementById("shownCount").textContent = filtered.length;
+  document.getElementById("resultsInfo").textContent =
+    filtered.length === PROJECTS.length
+      ? `Showing all ${PROJECTS.length} projects`
+      : `Showing ${filtered.length} of ${PROJECTS.length} projects`;
+
+  if (filtered.length === 0) {
+    document.getElementById("emptyState").style.display = "block";
+    return;
+  }
+  document.getElementById("emptyState").style.display = "none";
+
+  filtered.forEach(p => {
+    const card = document.createElement("div");
+    card.className = "project-card";
+
+    const dateObj = new Date(p.date + "T00:00:00");
+    const dateStr = dateObj.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+
+    const tags = p.languages.map(l =>
+      `<span class="lang-tag" data-lang="${l}">${l}</span>`
+    ).join("");
+
+    card.innerHTML = `
+      <div class="card-header">
+        <span class="project-name">${p.name}</span>
+        <span class="project-date">${dateStr}</span>
+      </div>
+      <div class="project-description">${p.description}</div>
+      <div class="tag-row">${tags || '<span style="font-size:12px;color:var(--text-muted);font-style:italic;">No languages detected</span>'}</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// --- Events ---
+filtersEl.addEventListener("click", e => {
+  const btn = e.target.closest(".filter-btn");
+  if (!btn) return;
+
+  const lang = btn.dataset.lang;
+
+  if (lang === "all") {
+    activeLanguages.clear();
+    filtersEl.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  } else {
+    const allBtnEl = filtersEl.querySelector('[data-lang="all"]');
+    allBtnEl.classList.remove("active");
+    btn.classList.toggle("active");
+
+    if (btn.classList.contains("active")) {
+      activeLanguages.add(lang);
+    } else {
+      activeLanguages.delete(lang);
+    }
+
+    if (activeLanguages.size === 0) {
+      allBtnEl.classList.add("active");
+    }
+  }
+  renderCards();
+});
+
+document.getElementById("searchBox").addEventListener("input", e => {
+  searchQuery = e.target.value.trim();
+  renderCards();
+});
+
+document.getElementById("sortSelect").addEventListener("change", e => {
+  sortMode = e.target.value;
+  renderCards();
+});
+
+// --- Init ---
+renderCards();
+</script>
+</body>
+</html>
