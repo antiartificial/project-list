@@ -96,10 +96,7 @@
     transition: border-color 0.2s;
   }
 
-  .search-box:focus {
-    border-color: var(--accent);
-  }
-
+  .search-box:focus { border-color: var(--accent); }
   .search-box::placeholder { color: var(--text-muted); }
 
   .filter-group {
@@ -146,7 +143,7 @@
     opacity: 0.7;
   }
 
-  .sort-select {
+  .sort-select, .source-select {
     padding: 6px 10px;
     background: var(--bg);
     border: 1px solid var(--border);
@@ -188,8 +185,6 @@
     transform: translateY(-1px);
   }
 
-  .project-card.hidden { display: none; }
-
   .card-header {
     display: flex;
     justify-content: space-between;
@@ -197,10 +192,40 @@
     margin-bottom: 8px;
   }
 
+  .card-header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
   .project-name {
     font-size: 16px;
     font-weight: 600;
     color: var(--accent);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .source-badge {
+    font-size: 10px;
+    padding: 1px 7px;
+    border-radius: 10px;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  .source-badge.claude {
+    color: var(--purple);
+    border: 1px solid #bc8cff44;
+    background: #bc8cff12;
+  }
+
+  .source-badge.projects {
+    color: var(--green);
+    border: 1px solid #3fb95044;
+    background: #3fb95012;
   }
 
   .project-date {
@@ -232,17 +257,26 @@
     border: 1px solid;
   }
 
-  .lang-tag[data-lang="Swift"]       { color: #f05138; border-color: #f0513844; background: #f0513815; }
-  .lang-tag[data-lang="Python"]      { color: #3572A5; border-color: #3572A544; background: #3572A515; }
-  .lang-tag[data-lang="TypeScript"]  { color: #3178c6; border-color: #3178c644; background: #3178c615; }
-  .lang-tag[data-lang="JavaScript"]  { color: #f1e05a; border-color: #f1e05a44; background: #f1e05a15; }
-  .lang-tag[data-lang="React"]       { color: #61dafb; border-color: #61dafb44; background: #61dafb15; }
-  .lang-tag[data-lang="Vue.js"]      { color: #42b883; border-color: #42b88344; background: #42b88315; }
-  .lang-tag[data-lang="CSS"]         { color: #563d7c; border-color: #563d7c44; background: #563d7c15; }
-  .lang-tag[data-lang="Go"]          { color: #00ADD8; border-color: #00ADD844; background: #00ADD815; }
-  .lang-tag[data-lang="Node.js"]     { color: #68a063; border-color: #68a06344; background: #68a06315; }
-  .lang-tag[data-lang="MDX"]         { color: #fcb32c; border-color: #fcb32c44; background: #fcb32c15; }
-  .lang-tag[data-lang="Objective-C"] { color: #438eff; border-color: #438eff44; background: #438eff15; }
+  .lang-tag[data-lang="Swift"]        { color: #f05138; border-color: #f0513844; background: #f0513815; }
+  .lang-tag[data-lang="Python"]       { color: #3572A5; border-color: #3572A544; background: #3572A515; }
+  .lang-tag[data-lang="TypeScript"]   { color: #3178c6; border-color: #3178c644; background: #3178c615; }
+  .lang-tag[data-lang="JavaScript"]   { color: #f1e05a; border-color: #f1e05a44; background: #f1e05a15; }
+  .lang-tag[data-lang="React"]        { color: #61dafb; border-color: #61dafb44; background: #61dafb15; }
+  .lang-tag[data-lang="Vue"]          { color: #42b883; border-color: #42b88344; background: #42b88315; }
+  .lang-tag[data-lang="CSS"]          { color: #563d7c; border-color: #563d7c44; background: #563d7c15; }
+  .lang-tag[data-lang="Go"]           { color: #00ADD8; border-color: #00ADD844; background: #00ADD815; }
+  .lang-tag[data-lang="Node.js"]      { color: #68a063; border-color: #68a06344; background: #68a06315; }
+  .lang-tag[data-lang="MDX"]          { color: #fcb32c; border-color: #fcb32c44; background: #fcb32c15; }
+  .lang-tag[data-lang="Objective-C"]  { color: #438eff; border-color: #438eff44; background: #438eff15; }
+  .lang-tag[data-lang="Rust"]         { color: #dea584; border-color: #dea58444; background: #dea58415; }
+  .lang-tag[data-lang="Elixir"]       { color: #6e4a7e; border-color: #6e4a7e44; background: #6e4a7e15; }
+  .lang-tag[data-lang="HTML"]         { color: #e34c26; border-color: #e34c2644; background: #e34c2615; }
+  .lang-tag[data-lang="Terraform"]    { color: #7b42bc; border-color: #7b42bc44; background: #7b42bc15; }
+  .lang-tag[data-lang="React Native"] { color: #61dafb; border-color: #61dafb44; background: #61dafb15; }
+  .lang-tag[data-lang="Docker"]       { color: #2496ed; border-color: #2496ed44; background: #2496ed15; }
+  .lang-tag[data-lang="C"]            { color: #555555; border-color: #55555544; background: #55555515; }
+  .lang-tag[data-lang="C++"]          { color: #f34b7d; border-color: #f34b7d44; background: #f34b7d15; }
+  .lang-tag[data-lang="Shell"]        { color: #89e051; border-color: #89e05144; background: #89e05115; }
 
   .empty-state {
     text-align: center;
@@ -263,10 +297,10 @@
 
 <div class="header">
   <h1>Project Registry</h1>
-  <p>All projects under ~/Desktop/Claude</p>
+  <p>Projects from ~/Desktop/Claude and ~/projects</p>
   <div class="stats-bar">
     <div class="stat">
-      <span class="stat-value" id="totalCount">55</span>
+      <span class="stat-value" id="totalCount">0</span>
       <span class="stat-label">projects</span>
     </div>
     <div class="stat">
@@ -274,7 +308,7 @@
       <span class="stat-label">languages</span>
     </div>
     <div class="stat">
-      <span class="stat-value" id="shownCount">55</span>
+      <span class="stat-value" id="shownCount">0</span>
       <span class="stat-label">shown</span>
     </div>
   </div>
@@ -282,6 +316,11 @@
 
 <div class="controls">
   <input type="text" class="search-box" id="searchBox" placeholder="Search projects..." autocomplete="off">
+  <select class="source-select" id="sourceSelect">
+    <option value="all">All sources</option>
+    <option value="claude">~/Desktop/Claude</option>
+    <option value="projects">~/projects</option>
+  </select>
   <div class="filter-group" id="langFilters">
     <span class="filter-label">Languages</span>
   </div>
@@ -304,330 +343,122 @@
 
 <script>
 const PROJECTS = [
-  {
-    name: "aolmdi",
-    languages: ["Swift"],
-    description: "A macOS MDI (Multiple Document Interface) application using SwiftUI with draggable child windows, toolbar views, and task bar functionality.",
-    date: "2025-01-22"
-  },
-  {
-    name: "AudioExtractor",
-    languages: ["Swift", "Go"],
-    description: "iOS/macOS app with Xcode project structure and Go support for audio extraction from media files.",
-    date: "2025-11-26"
-  },
-  {
-    name: "audioextractor1",
-    languages: ["Swift"],
-    description: "A Swift utility module for audio extraction with core AudioExtractor functionality.",
-    date: "2025-11-23"
-  },
-  {
-    name: "auspex",
-    languages: ["Swift"],
-    description: "An iOS app using SwiftUI and Core Image for audio processing and image analysis with AI service integration.",
-    date: "2025-05-19"
-  },
-  {
-    name: "Baggins",
-    languages: ["Swift"],
-    description: "An iOS app built with SwiftUI and SwiftData using MVVM architecture with media processing capabilities and share extension support.",
-    date: "2025-03-03"
-  },
-  {
-    name: "Bagginsx",
-    languages: [],
-    description: "Empty or placeholder project directory.",
-    date: "2025-03-03"
-  },
-  {
-    name: "BagginsXX",
-    languages: ["Swift", "Objective-C"],
-    description: "An iOS app with Safari web extension, share extension, and media processing service for content sharing and uploads.",
-    date: "2025-05-25"
-  },
-  {
-    name: "bartondotsystems",
-    languages: ["Swift"],
-    description: "A Swift-based project with Xcode infrastructure for an iOS/macOS app.",
-    date: "2025-04-03"
-  },
-  {
-    name: "BgginsXX",
-    languages: ["Swift"],
-    description: "An iOS Safari extension project with minimal configuration files.",
-    date: "2025-05-26"
-  },
-  {
-    name: "Branch",
-    languages: ["Swift"],
-    description: "Conversation Canvas \u2014 a non-linear AI conversation interface for macOS with infinite canvas, branching dialogues, node-based visualization, and command palette.",
-    date: "2026-01-30"
-  },
-  {
-    name: "CanStyle",
-    languages: ["JavaScript", "Vue.js", "CSS"],
-    description: "A Vue 3 web application with Vite, Tailwind CSS, and Three.js for styling canvas elements in 3D.",
-    date: "2024-12-05"
-  },
-  {
-    name: "chatcanvas",
-    languages: ["Swift"],
-    description: "An iOS/macOS SwiftUI app with Safari extension providing chat graph layout and branch connector canvas for visualizing conversations.",
-    date: "2025-05-25"
-  },
-  {
-    name: "contractor-pay-calc",
-    languages: ["JavaScript", "React"],
-    description: "A React-based calculator for estimating contractor take-home pay with deductions, taxes, and benefits calculations.",
-    date: "2025-11-18"
-  },
-  {
-    name: "database_access",
-    languages: ["JavaScript", "Node.js"],
-    description: "A Node.js API handler for executing database queries via HTTP endpoints with manifest configuration.",
-    date: "2025-02-27"
-  },
-  {
-    name: "faithless",
-    languages: ["JavaScript", "TypeScript"],
-    description: "A competitive god game built with Vite featuring soul racing and celestial supremacy mechanics using canvas-based graphics.",
-    date: "2026-01-05"
-  },
-  {
-    name: "FishyFree",
-    languages: ["Swift"],
-    description: "A SwiftUI iOS app with network client integration and grid-based view model for fetching and displaying data.",
-    date: "2025-02-22"
-  },
-  {
-    name: "Gotpep",
-    languages: ["Swift"],
-    description: "An iOS health tracking app using SwiftUI, HealthKit integration, notifications, and weight entry management.",
-    date: "2025-09-07"
-  },
-  {
-    name: "graphiti",
-    languages: ["Python", "JavaScript", "Node.js"],
-    description: "Claude Desktop integration with Graphiti\u2019s temporal knowledge graph using Neo4j, REST API server, and MCP bridge.",
-    date: "2025-02-26"
-  },
-  {
-    name: "graphiti_access",
-    languages: ["JavaScript", "Node.js"],
-    description: "Database access interface for the Graphiti knowledge graph with API integration.",
-    date: "2025-02-27"
-  },
-  {
-    name: "haiku-blog",
-    languages: ["TypeScript", "React", "MDX"],
-    description: "A Next.js blog platform with gray-matter for markdown processing, MDX support, Tailwind CSS, and React Draggable components.",
-    date: "2026-01-29"
-  },
-  {
-    name: "hexball",
-    languages: ["TypeScript", "React"],
-    description: "A React/Vite divination app with question input, answer display, archive panel, bias dial, WebGL and CSS rune overlays.",
-    date: "2025-11-16"
-  },
-  {
-    name: "jellybutton",
-    languages: ["Swift"],
-    description: "A SwiftUI iOS app with minimal component structure.",
-    date: "2025-01-22"
-  },
-  {
-    name: "json-compare",
-    languages: ["Swift"],
-    description: "A macOS SwiftUI application for comparing and visualizing JSON diffs with diff calculator and formatted JSON views.",
-    date: "2024-12-04"
-  },
-  {
-    name: "LetItSnow",
-    languages: ["Python", "JavaScript"],
-    description: "Python-based project with visual spark generation capabilities and JavaScript/Node support.",
-    date: "2025-11-28"
-  },
-  {
-    name: "LetItSnowX",
-    languages: ["Swift"],
-    description: "A Swift/SwiftUI project building on LetItSnow with iOS/macOS capabilities.",
-    date: "2025-11-28"
-  },
-  {
-    name: "MacSwiftWhisper",
-    languages: ["Swift"],
-    description: "A macOS application for speech recognition and whisper processing using Swift.",
-    date: "2025-09-24"
-  },
-  {
-    name: "mail-agent",
-    languages: ["TypeScript", "React"],
-    description: "A Vite-based React application for mail handling and AI agent integration with interactive UI components.",
-    date: "2026-01-15"
-  },
-  {
-    name: "mail-indexer",
-    languages: ["TypeScript", "JavaScript", "Node.js"],
-    description: "A Node.js application for indexing and managing mail with advanced search and processing capabilities.",
-    date: "2026-01-15"
-  },
-  {
-    name: "Memora",
-    languages: ["Swift"],
-    description: "A SwiftUI iOS app for note-taking with content blocks, tags, and structured note management using SwiftData.",
-    date: "2025-05-27"
-  },
-  {
-    name: "MemoraX",
-    languages: ["Swift"],
-    description: "An enhanced version of Memora with extended note-taking features and improved content organization.",
-    date: "2025-05-27"
-  },
-  {
-    name: "midigen",
-    languages: ["Python", "JavaScript", "Node.js"],
-    description: "A MIDI generation tool combining Python processing with JavaScript/Node.js frontend integration.",
-    date: "2025-03-16"
-  },
-  {
-    name: "MobileOmniphore",
-    languages: ["Swift"],
-    description: "A mobile variant of the Omniphore media processing system built with Swift for iOS.",
-    date: "2025-11-28"
-  },
-  {
-    name: "node-banana",
-    languages: ["TypeScript", "React"],
-    description: "A Next.js application for node-based workflow automation with annotation, image input, LLM generation, and output nodes using React Flow.",
-    date: "2025-12-14"
-  },
-  {
-    name: "omnicanvas",
-    languages: ["TypeScript", "React"],
-    description: "A monorepo with web and UI packages for a canvas-based workflow system with mixer, content, and critic node types.",
-    date: "2025-12-06"
-  },
-  {
-    name: "omniphore",
-    languages: ["Python"],
-    description: "A comprehensive Python media processing system for audio/video input, diarization, transcription, vision analysis, and media trimming.",
-    date: "2025-12-02"
-  },
-  {
-    name: "order-flow",
-    languages: ["TypeScript", "React"],
-    description: "A Vite-based React visualization of service flows with animated diagrams and UI cards for order/service management.",
-    date: "2024-12-19"
-  },
-  {
-    name: "peptide-pal-app",
-    languages: ["Swift"],
-    description: "An iOS application for peptide analysis and management.",
-    date: "2025-11-18"
-  },
-  {
-    name: "refactor",
-    languages: ["TypeScript", "React"],
-    description: "A Vite-based React application with authentication context, login forms, and component-based UI refactoring.",
-    date: "2026-01-28"
-  },
-  {
-    name: "signal-sideband",
-    languages: ["TypeScript", "JavaScript"],
-    description: "A signal processing application with sideband analysis and manipulation capabilities.",
-    date: "2026-01-29"
-  },
-  {
-    name: "simpsonian",
-    languages: ["TypeScript", "JavaScript", "Node.js"],
-    description: "A multi-component system with various utilities and data processors.",
-    date: "2025-02-25"
-  },
-  {
-    name: "smoke-chirp",
-    languages: ["TypeScript", "React", "Node.js"],
-    description: "A monorepo with frontend React/Vite app and backend Node.js services for messaging or audio processing.",
-    date: "2025-11-10"
-  },
-  {
-    name: "snicker-app",
-    languages: ["TypeScript", "React"],
-    description: "A Vite-based React social app with post submissions, comments, user profiles, authentication, and feature flags.",
-    date: "2025-10-01"
-  },
-  {
-    name: "sokol",
-    languages: ["Python"],
-    description: "A Python project with bindgen utilities and code generation tools targeting multiple languages (C3, D, Rust, Nim, Odin, Zig, JAI).",
-    date: "2025-03-24"
-  },
-  {
-    name: "stardestroyer-deckgen-v1",
-    languages: ["TypeScript", "React"],
-    description: "A Vite-based React 3D deck generation system for Star Destroyer with scene rendering and deck visualization.",
-    date: "2025-11-20"
-  },
-  {
-    name: "state-machine-visualizer",
-    languages: ["TypeScript", "React"],
-    description: "A React/Vite visualization tool for state machines with interactive diagrams using React Flow.",
-    date: "2025-07-03"
-  },
-  {
-    name: "statemachineviz",
-    languages: ["TypeScript"],
-    description: "Another state machine visualization implementation with TypeScript.",
-    date: "2025-03-24"
-  },
-  {
-    name: "swift-table",
-    languages: ["Swift"],
-    description: "A SwiftUI iOS app demonstrating table functionality with data models, view models, and table views.",
-    date: "2024-12-04"
-  },
-  {
-    name: "swift-table-ex",
-    languages: ["Swift"],
-    description: "An extended version of swift-table with enhanced table manipulation features.",
-    date: "2024-12-04"
-  },
-  {
-    name: "SwiftWhisper",
-    languages: ["Swift"],
-    description: "A macOS Swift application for speech recognition using OpenAI\u2019s Whisper model integration.",
-    date: "2025-09-24"
-  },
-  {
-    name: "TransitionKing",
-    languages: ["Swift"],
-    description: "A Swift/SwiftUI project for animation and transition effects on iOS/macOS.",
-    date: "2026-01-15"
-  },
-  {
-    name: "vernacular-enrichment",
-    languages: ["TypeScript", "React"],
-    description: "A Vite-based React application for vocabulary enrichment with filter panels, search bars, and lexicon card displays.",
-    date: "2025-11-06"
-  },
-  {
-    name: "vialselect",
-    languages: ["Swift"],
-    description: "A SwiftUI iOS app for vial selection and scene management with test suite.",
-    date: "2025-05-12"
-  },
-  {
-    name: "WhisperKit",
-    languages: ["Swift"],
-    description: "A Swift framework/app for Whisper speech recognition integration on iOS/macOS.",
-    date: "2025-11-30"
-  },
-  {
-    name: "WhisperKitExperiment",
-    languages: ["Swift"],
-    description: "An experimental implementation exploring WhisperKit capabilities.",
-    date: "2025-11-30"
-  }
+  // ===== ~/Desktop/Claude =====
+  { name: "aolmdi", source: "claude", languages: ["Swift"], description: "A macOS MDI application using SwiftUI with draggable child windows, toolbar views, and task bar functionality.", date: "2025-01-22" },
+  { name: "AudioExtractor", source: "claude", languages: ["Swift", "Go"], description: "iOS/macOS app with Xcode project and Go support for audio extraction from media files.", date: "2025-11-26" },
+  { name: "audioextractor1", source: "claude", languages: ["Swift"], description: "A Swift utility module for audio extraction with core AudioExtractor functionality.", date: "2025-11-23" },
+  { name: "auspex", source: "claude", languages: ["Swift"], description: "An iOS app using SwiftUI and Core Image for audio processing and image analysis with AI service integration.", date: "2025-05-19" },
+  { name: "Baggins", source: "claude", languages: ["Swift"], description: "An iOS app built with SwiftUI and SwiftData using MVVM architecture with media processing and share extension support.", date: "2025-03-03" },
+  { name: "Bagginsx", source: "claude", languages: [], description: "Empty or placeholder project directory.", date: "2025-03-03" },
+  { name: "BagginsXX", source: "claude", languages: ["Swift", "Objective-C"], description: "An iOS app with Safari web extension, share extension, and media processing service for content sharing.", date: "2025-05-25" },
+  { name: "bartondotsystems", source: "claude", languages: ["Swift"], description: "A Swift-based project with Xcode infrastructure for an iOS/macOS app.", date: "2025-04-03" },
+  { name: "BgginsXX", source: "claude", languages: ["Swift"], description: "An iOS Safari extension project with minimal configuration files.", date: "2025-05-26" },
+  { name: "Branch", source: "claude", languages: ["Swift"], description: "Conversation Canvas \u2014 a non-linear AI conversation interface for macOS with infinite canvas, branching dialogues, and command palette.", date: "2026-01-30" },
+  { name: "CanStyle", source: "claude", languages: ["JavaScript", "Vue", "CSS"], description: "A Vue 3 web app with Vite, Tailwind CSS, and Three.js for styling canvas elements in 3D.", date: "2024-12-05" },
+  { name: "chatcanvas", source: "claude", languages: ["Swift"], description: "An iOS/macOS SwiftUI app with Safari extension for chat graph layout and branch connector canvas.", date: "2025-05-25" },
+  { name: "contractor-pay-calc", source: "claude", languages: ["JavaScript", "React"], description: "A React-based calculator for estimating contractor take-home pay with deductions, taxes, and benefits.", date: "2025-11-18" },
+  { name: "database_access", source: "claude", languages: ["JavaScript", "Node.js"], description: "A Node.js API handler for executing database queries via HTTP endpoints with manifest configuration.", date: "2025-02-27" },
+  { name: "faithless", source: "claude", languages: ["JavaScript", "TypeScript"], description: "A competitive god game built with Vite featuring soul racing and celestial supremacy mechanics.", date: "2026-01-05" },
+  { name: "FishyFree", source: "claude", languages: ["Swift"], description: "A SwiftUI iOS app with network client integration and grid-based view model for fetching and displaying data.", date: "2025-02-22" },
+  { name: "Gotpep", source: "claude", languages: ["Swift"], description: "An iOS health tracking app using SwiftUI, HealthKit integration, notifications, and weight entry management.", date: "2025-09-07" },
+  { name: "graphiti", source: "claude", languages: ["Python", "JavaScript", "Node.js"], description: "Claude Desktop integration with Graphiti\u2019s temporal knowledge graph using Neo4j, REST API, and MCP bridge.", date: "2025-02-26" },
+  { name: "graphiti_access", source: "claude", languages: ["JavaScript", "Node.js"], description: "Database access interface for the Graphiti knowledge graph with API integration.", date: "2025-02-27" },
+  { name: "haiku-blog", source: "claude", languages: ["TypeScript", "React", "MDX"], description: "A Next.js blog platform with gray-matter, MDX support, Tailwind CSS, and React Draggable components.", date: "2026-01-29" },
+  { name: "hexball", source: "claude", languages: ["TypeScript", "React"], description: "A React/Vite divination app with question input, answer display, archive panel, bias dial, and rune overlays.", date: "2025-11-16" },
+  { name: "jellybutton", source: "claude", languages: ["Swift"], description: "A SwiftUI iOS app with minimal component structure.", date: "2025-01-22" },
+  { name: "json-compare", source: "claude", languages: ["Swift"], description: "A macOS SwiftUI app for comparing and visualizing JSON diffs with diff calculator and formatted views.", date: "2024-12-04" },
+  { name: "LetItSnow", source: "claude", languages: ["Python", "JavaScript"], description: "Python-based project with visual spark generation capabilities and JavaScript/Node support.", date: "2025-11-28" },
+  { name: "LetItSnowX", source: "claude", languages: ["Swift"], description: "A Swift/SwiftUI project building on LetItSnow with iOS/macOS capabilities.", date: "2025-11-28" },
+  { name: "MacSwiftWhisper", source: "claude", languages: ["Swift"], description: "A macOS application for speech recognition and whisper processing using Swift.", date: "2025-09-24" },
+  { name: "mail-agent", source: "claude", languages: ["TypeScript", "React"], description: "A Vite-based React application for mail handling and AI agent integration.", date: "2026-01-15" },
+  { name: "mail-indexer", source: "claude", languages: ["TypeScript", "JavaScript", "Node.js"], description: "A Node.js application for indexing and managing mail with advanced search capabilities.", date: "2026-01-15" },
+  { name: "Memora", source: "claude", languages: ["Swift"], description: "A SwiftUI iOS app for note-taking with content blocks, tags, and SwiftData persistence.", date: "2025-05-27" },
+  { name: "MemoraX", source: "claude", languages: ["Swift"], description: "An enhanced version of Memora with extended note-taking and content organization.", date: "2025-05-27" },
+  { name: "midigen", source: "claude", languages: ["Python", "JavaScript", "Node.js"], description: "A MIDI generation tool combining Python processing with JavaScript/Node.js frontend.", date: "2025-03-16" },
+  { name: "MobileOmniphore", source: "claude", languages: ["Swift"], description: "A mobile variant of the Omniphore media processing system built with Swift for iOS.", date: "2025-11-28" },
+  { name: "node-banana", source: "claude", languages: ["TypeScript", "React"], description: "A Next.js app for node-based workflow automation with LLM generation nodes using React Flow.", date: "2025-12-14" },
+  { name: "omnicanvas", source: "claude", languages: ["TypeScript", "React"], description: "A monorepo for a canvas-based workflow system with mixer, content, and critic node types.", date: "2025-12-06" },
+  { name: "omniphore", source: "claude", languages: ["Python"], description: "A comprehensive Python media processing system for diarization, transcription, vision analysis, and trimming.", date: "2025-12-02" },
+  { name: "order-flow", source: "claude", languages: ["TypeScript", "React"], description: "A Vite-based React visualization of service flows with animated diagrams and order management UI.", date: "2024-12-19" },
+  { name: "peptide-pal-app", source: "claude", languages: ["Swift"], description: "An iOS application for peptide analysis and management.", date: "2025-11-18" },
+  { name: "refactor", source: "claude", languages: ["TypeScript", "React"], description: "A Vite-based React app with authentication context, login forms, and component-based UI.", date: "2026-01-28" },
+  { name: "signal-sideband", source: "claude", languages: ["TypeScript", "JavaScript"], description: "A signal processing application with sideband analysis and manipulation capabilities.", date: "2026-01-29" },
+  { name: "simpsonian", source: "claude", languages: ["TypeScript", "JavaScript", "Node.js"], description: "A multi-component system with various utilities and data processors.", date: "2025-02-25" },
+  { name: "smoke-chirp", source: "claude", languages: ["TypeScript", "React", "Node.js"], description: "A monorepo with frontend React/Vite app and backend Node.js services.", date: "2025-11-10" },
+  { name: "snicker-app", source: "claude", languages: ["TypeScript", "React"], description: "A Vite-based React social app with posts, comments, user profiles, and authentication.", date: "2025-10-01" },
+  { name: "sokol", source: "claude", languages: ["Python"], description: "A Python project with bindgen utilities and code generation tools for multiple target languages.", date: "2025-03-24" },
+  { name: "stardestroyer-deckgen-v1", source: "claude", languages: ["TypeScript", "React"], description: "A Vite-based React 3D deck generation system for Star Destroyer visualization.", date: "2025-11-20" },
+  { name: "state-machine-visualizer", source: "claude", languages: ["TypeScript", "React"], description: "A React/Vite visualization tool for state machines with interactive diagrams.", date: "2025-07-03" },
+  { name: "statemachineviz", source: "claude", languages: ["TypeScript"], description: "A state machine visualization implementation with TypeScript.", date: "2025-03-24" },
+  { name: "swift-table", source: "claude", languages: ["Swift"], description: "A SwiftUI iOS app demonstrating table functionality with data models and view models.", date: "2024-12-04" },
+  { name: "swift-table-ex", source: "claude", languages: ["Swift"], description: "An extended version of swift-table with enhanced table manipulation features.", date: "2024-12-04" },
+  { name: "SwiftWhisper", source: "claude", languages: ["Swift"], description: "A macOS Swift application for speech recognition using OpenAI\u2019s Whisper model.", date: "2025-09-24" },
+  { name: "TransitionKing", source: "claude", languages: ["Swift"], description: "A Swift/SwiftUI project for animation and transition effects on iOS/macOS.", date: "2026-01-15" },
+  { name: "vernacular-enrichment", source: "claude", languages: ["TypeScript", "React"], description: "A Vite-based React app for vocabulary enrichment with filter panels and lexicon cards.", date: "2025-11-06" },
+  { name: "vialselect", source: "claude", languages: ["Swift"], description: "A SwiftUI iOS app for vial selection and scene management with test suite.", date: "2025-05-12" },
+  { name: "WhisperKit", source: "claude", languages: ["Swift"], description: "A Swift framework/app for Whisper speech recognition integration on iOS/macOS.", date: "2025-11-30" },
+  { name: "WhisperKitExperiment", source: "claude", languages: ["Swift"], description: "An experimental implementation exploring WhisperKit capabilities.", date: "2025-11-30" },
+
+  // ===== ~/projects =====
+  { name: "agora", source: "projects", languages: ["TypeScript", "React"], description: "React + TypeScript + Vite template with ESLint and Hot Module Reloading.", date: "2026-02-09" },
+  { name: "antiartificialdotcom", source: "projects", languages: ["TypeScript", "Vue"], description: "Vue 3 + Vite application with Three.js and Chroma-js for 3D graphics and color manipulation.", date: "2025-03-03" },
+  { name: "appraisal-comps-map", source: "projects", languages: ["TypeScript", "React", "CSS"], description: "Next.js 15 property comparison map using Google Maps and drag-and-drop for comparable properties.", date: "2025-06-26" },
+  { name: "auricle", source: "projects", languages: ["JavaScript", "Vue", "CSS"], description: "Vue 3 + Vite web audio application with Howler.js for playback and Tailwind CSS styling.", date: "2024-12-03" },
+  { name: "blogphere", source: "projects", languages: ["TypeScript", "React", "CSS"], description: "Next.js 15 blogging platform with Three.js for 3D effects, GSAP animations, and Framer Motion.", date: "2025-02-28" },
+  { name: "clippy", source: "projects", languages: ["Python"], description: "CLIP-based image encoding utility for ONNX/CoreML conversion of image encoders.", date: "2024-11-10" },
+  { name: "course-engram", source: "projects", languages: ["TypeScript", "JavaScript"], description: "Multi-service learning platform monorepo with frontend and backend components.", date: "2026-02-08" },
+  { name: "course-engram-v1", source: "projects", languages: ["TypeScript", "JavaScript", "Docker"], description: "Course learning platform with Dockerized microservices architecture.", date: "2026-02-09" },
+  { name: "d3baseddotcom", source: "projects", languages: ["JavaScript", "Vue", "CSS"], description: "Vue 3 waitlist application with Tailwind CSS for a modern landing page.", date: "2024-11-29" },
+  { name: "d3bbsdotcom", source: "projects", languages: ["HTML", "CSS", "JavaScript"], description: "Static website with HTML structure and client-side scripting.", date: "2024-11-25" },
+  { name: "danktumdotcom", source: "projects", languages: ["HTML", "CSS", "JavaScript"], description: "Basic HTML/CSS/JavaScript website with vanilla JavaScript.", date: "2024-12-13" },
+  { name: "dietz", source: "projects", languages: ["JavaScript", "Vue", "CSS"], description: "Vue 3 + Vite analytics dashboard with Google Analytics integration and Vercel deployment.", date: "2024-11-21" },
+  { name: "ebm", source: "projects", languages: ["TypeScript", "React", "CSS"], description: "Next.js 13 component library with shadcn/ui, Radix UI, Tailwind CSS, and Dark Mode support.", date: "2025-03-01" },
+  { name: "ebmx", source: "projects", languages: ["TypeScript", "React", "CSS"], description: "Next.js 15 blockchain marketplace for media on Solana with PostgreSQL, Redis, and Elasticsearch.", date: "2025-03-02" },
+  { name: "elixir-learning", source: "projects", languages: ["Elixir"], description: "Elixir learning project with minimal examples.", date: "2025-05-09" },
+  { name: "FlowStep", source: "projects", languages: ["Swift"], description: "Swift/iOS project using SceneKit for 3D visualization.", date: "2024-06-27" },
+  { name: "ggroid", source: "projects", languages: ["Python", "JavaScript", "Node.js"], description: "Star Wars droid sound modulation wrapper using GGWave protocol for data-over-sound transmission.", date: "2025-03-23" },
+  { name: "gibberlink", source: "projects", languages: ["TypeScript", "React", "Node.js"], description: "AI agent conversation platform where ElevenLabs agents communicate using GGWave data-over-sound protocol.", date: "2025-02-27" },
+  { name: "grok", source: "projects", languages: ["Python"], description: "Python analysis or learning utility for code exploration and pattern matching.", date: "2024-11-09" },
+  { name: "guessing_game", source: "projects", languages: ["Rust"], description: "Rust guessing game tutorial using the rand crate for random number generation.", date: "2023-03-04" },
+  { name: "haikudisk", source: "projects", languages: ["C", "C++", "Shell"], description: "HaikuOS filesystem snapshot implementation with FUSE-based testing and kernel-level features.", date: "2026-01-28" },
+  { name: "hello_cargo", source: "projects", languages: ["Rust"], description: "Minimal Rust Cargo template for learning package management.", date: "2023-03-03" },
+  { name: "helloworldappcode", source: "projects", languages: ["Swift"], description: "Basic Swift application template for Xcode learning.", date: "2023-01-05" },
+  { name: "helloworldrust", source: "projects", languages: ["Rust"], description: "Simple Rust hello world learning project.", date: "2023-03-03" },
+  { name: "helloworldrust1", source: "projects", languages: ["Rust"], description: "Rust hello world variant for learning.", date: "2023-03-03" },
+  { name: "helloworldxcode", source: "projects", languages: ["Swift"], description: "Basic Swift/iOS application template in Xcode.", date: "2023-01-05" },
+  { name: "henchmanndotcom", source: "projects", languages: ["HTML", "CSS", "JavaScript"], description: "Static website for The Henchmen & Minion Social Club.", date: "2024-11-26" },
+  { name: "imagex", source: "projects", languages: ["TypeScript", "React"], description: "Next.js 15 image sharing platform with authentication, thumbnail generation, and media gallery.", date: "2025-04-12" },
+  { name: "imagex-backend", source: "projects", languages: ["Go"], description: "Go backend REST API for ImageX with PostgreSQL, S3/MinIO storage, JWT auth, and image processing.", date: "2025-04-08" },
+  { name: "inquisitor", source: "projects", languages: ["TypeScript", "React"], description: "Next.js interactive questioning application with structured inquiries and session persistence.", date: "2025-02-27" },
+  { name: "inquisitorx", source: "projects", languages: ["TypeScript", "React"], description: "Next.js question explorer with Tailwind CSS and Shadcn UI components.", date: "2025-02-27" },
+  { name: "inquisitorxx", source: "projects", languages: ["TypeScript", "React"], description: "Next.js 15 minimal interactive inquiry application.", date: "2025-02-28" },
+  { name: "ISceneIt", source: "projects", languages: ["Swift"], description: "Swift/iOS SceneKit project for 3D scene composition.", date: "2024-10-15" },
+  { name: "Landmarks", source: "projects", languages: ["Swift"], description: "Swift/iOS landmarks app showcasing locations and points of interest.", date: "2024-02-09" },
+  { name: "LandmarksApp", source: "projects", languages: ["TypeScript", "React"], description: "Next.js landmarks application for landmark discovery and exploration.", date: "2024-02-09" },
+  { name: "leadvibe", source: "projects", languages: ["TypeScript", "React"], description: "Next.js 15 lead management CRM dashboard with Recharts analytics and Zustand state.", date: "2025-03-02" },
+  { name: "moltbot", source: "projects", languages: ["Node.js", "Docker"], description: "Containerized bot application with agent systems and Docker Compose microservices.", date: "2026-01-28" },
+  { name: "museik", source: "projects", languages: ["TypeScript", "React", "Node.js"], description: "Next.js 15 MIDI music composition app using midi-writer-js library.", date: "2025-03-16" },
+  { name: "ocr-ai", source: "projects", languages: ["Python"], description: "Optical Character Recognition utility with AI for image-to-text conversion.", date: "2024-11-12" },
+  { name: "olfactoryethicsdotcom", source: "projects", languages: ["HTML", "CSS", "JavaScript"], description: "Static website for olfactory ethics topic.", date: "2024-12-02" },
+  { name: "olfactoryethicsdotcom1", source: "projects", languages: ["HTML", "CSS", "JavaScript"], description: "Variant of olfactory ethics website.", date: "2024-12-02" },
+  { name: "Peppro", source: "projects", languages: ["TypeScript", "React Native"], description: "Expo/React Native mobile app using Ignite framework for iOS and Android.", date: "2025-05-26" },
+  { name: "PizzaApp", source: "projects", languages: ["TypeScript", "React Native"], description: "React Native Expo mobile application using Ignite boilerplate structure.", date: "2025-05-26" },
+  { name: "prism", source: "projects", languages: ["TypeScript", "Node.js"], description: "Spaced repetition learning system with Leitner box method, CLI flashcards with Vitest and Commander.js.", date: "2026-02-08" },
+  { name: "scenekitexample", source: "projects", languages: ["Swift"], description: "Swift/Xcode SceneKit example for basic 3D scene demonstration.", date: "2024-02-07" },
+  { name: "SwiftDataExample", source: "projects", languages: ["Swift"], description: "SwiftData framework example demonstrating modern Swift data persistence.", date: "2024-02-21" },
+  { name: "SwiftImageGrid", source: "projects", languages: ["Swift"], description: "Swift/iOS image grid interface for displaying images in grid layout.", date: "2024-07-16" },
+  { name: "SwiftVisualEffectExperiment", source: "projects", languages: ["Swift"], description: "Swift/iOS project exploring visual effect views and animations.", date: "2024-07-14" },
+  { name: "SwiftyPlop", source: "projects", languages: ["Swift"], description: "Swift/iOS custom UI element or library project.", date: "2024-07-11" },
+  { name: "SwiftyTable", source: "projects", languages: ["Swift"], description: "Swift/iOS table view implementation demonstrating table patterns.", date: "2024-07-10" },
+  { name: "TableExample", source: "projects", languages: ["Swift"], description: "Swift/iOS table interface example showing table view patterns.", date: "2024-02-07" },
+  { name: "tfcors", source: "projects", languages: ["Terraform", "Shell", "Docker"], description: "Terraform infrastructure configuration with cloud setup and Docker support.", date: "2024-06-23" },
+  { name: "thmscdotcom", source: "projects", languages: ["HTML", "CSS", "JavaScript"], description: "Static website for The Henchmann/Minion community.", date: "2024-11-29" },
+  { name: "variables", source: "projects", languages: ["Rust"], description: "Rust variables learning project for variable handling.", date: "2023-03-13" },
+  { name: "videodownload", source: "projects", languages: ["JavaScript", "Node.js", "Docker"], description: "Docker-based video downloading service with frontend and backend components.", date: "2024-11-18" },
+  { name: "VisualEffectPlayground", source: "projects", languages: ["Swift"], description: "Swift Playground for interactive visual effects exploration.", date: "2024-07-14" },
+  { name: "xbox-tools", source: "projects", languages: ["Python", "C++", "Shell"], description: "Xbox development utilities and parsers for development tasks and reverse engineering.", date: "2025-02-21" },
+  { name: "xvideodownload", source: "projects", languages: ["Python"], description: "Python video downloading utility for various sources.", date: "2024-11-14" },
+  { name: "zero2prod", source: "projects", languages: ["Rust"], description: "Rust learning/production template for application development.", date: "2023-03-13" }
 ];
 
 // --- Derive language counts ---
@@ -640,6 +471,7 @@ PROJECTS.forEach(p => {
 
 const sortedLangs = Object.entries(langCounts).sort((a, b) => b[1] - a[1]);
 
+document.getElementById("totalCount").textContent = PROJECTS.length;
 document.getElementById("langCount").textContent = sortedLangs.length;
 
 // --- Build filter buttons ---
@@ -662,6 +494,7 @@ sortedLangs.forEach(([lang, count]) => {
 let activeLanguages = new Set();
 let searchQuery = "";
 let sortMode = "date-desc";
+let sourceFilter = "all";
 
 // --- Render ---
 function renderCards() {
@@ -669,6 +502,7 @@ function renderCards() {
   grid.innerHTML = "";
 
   let filtered = PROJECTS.filter(p => {
+    if (sourceFilter !== "all" && p.source !== sourceFilter) return false;
     if (activeLanguages.size > 0) {
       if (!p.languages.some(l => activeLanguages.has(l))) return false;
     }
@@ -677,12 +511,12 @@ function renderCards() {
       const inName = p.name.toLowerCase().includes(q);
       const inDesc = p.description.toLowerCase().includes(q);
       const inLang = p.languages.some(l => l.toLowerCase().includes(q));
-      if (!inName && !inDesc && !inLang) return false;
+      const inSrc = p.source.toLowerCase().includes(q);
+      if (!inName && !inDesc && !inLang && !inSrc) return false;
     }
     return true;
   });
 
-  // Sort
   filtered.sort((a, b) => {
     switch (sortMode) {
       case "date-desc": return b.date.localeCompare(a.date);
@@ -715,9 +549,15 @@ function renderCards() {
       `<span class="lang-tag" data-lang="${l}">${l}</span>`
     ).join("");
 
+    const badgeClass = p.source === "claude" ? "claude" : "projects";
+    const badgeLabel = p.source === "claude" ? "Claude" : "projects";
+
     card.innerHTML = `
       <div class="card-header">
-        <span class="project-name">${p.name}</span>
+        <div class="card-header-left">
+          <span class="project-name">${p.name}</span>
+          <span class="source-badge ${badgeClass}">${badgeLabel}</span>
+        </div>
         <span class="project-date">${dateStr}</span>
       </div>
       <div class="project-description">${p.description}</div>
@@ -763,6 +603,11 @@ document.getElementById("searchBox").addEventListener("input", e => {
 
 document.getElementById("sortSelect").addEventListener("change", e => {
   sortMode = e.target.value;
+  renderCards();
+});
+
+document.getElementById("sourceSelect").addEventListener("change", e => {
+  sourceFilter = e.target.value;
   renderCards();
 });
 
